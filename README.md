@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Daraz Clone
 
 ## This Daraz  e-commerce site is built with Vite and ReactJS.
@@ -33,3 +34,6 @@ $ yarn dev
 as vite has added a script stating dev builtin here it'll execute the script and start the dev server on - http://localhost:5173/.
 
 
+=======
+# ecommerce1
+>>>>>>> d1a95c9d4fdb88fc7403ed0816126c24f75c6de9
