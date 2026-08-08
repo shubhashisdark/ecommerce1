@@ -9,16 +9,27 @@ const Loginform = () => {
     event.preventDefault();
     const form = event.currentTarget;
     const email = form.email?.value?.trim();
+    const gc = growthcloud();
 
-    if (email) {
-      await growthcloud()?.identify(email, {
+    // Real auth is not built yet — but GrowthCloud still posts the lead
+    if (email && gc) {
+      const identifyRes = await gc.identify(email, {
         source: "website",
         lifecycleStage: "lead",
       });
-      await growthcloud()?.track("login_attempt", { email });
+      await gc.track("login_attempt", { email });
+
+      if (identifyRes?.success) {
+        toast.success("Lead sent to Growth Cloud");
+      } else {
+        toast.error(
+          identifyRes?.error?.message || "Growth Cloud request failed"
+        );
+      }
+      return;
     }
 
-    return toast.error("Login functionality is not live yet");
+    toast.error("Login functionality is not live yet");
   }
 
   return (

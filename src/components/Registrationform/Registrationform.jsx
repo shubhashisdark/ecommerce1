@@ -8,20 +8,31 @@ const Registrationform = () => {
     const form = event.currentTarget;
     const email = form.email?.value?.trim();
     const firstName = form.firstName?.value?.trim();
+    const gc = growthcloud();
 
-    if (email) {
-      await growthcloud()?.identify(email, {
+    // Real signup is not built yet — but GrowthCloud still posts the lead
+    if (email && gc) {
+      const identifyRes = await gc.identify(email, {
         firstName,
         source: "website",
         lifecycleStage: "lead",
       });
-      await growthcloud()?.submitForm("registration_form", {
+      await gc.submitForm("registration_form", {
         email,
         firstName,
       });
+
+      if (identifyRes?.success) {
+        toast.success("Lead sent to Growth Cloud");
+      } else {
+        toast.error(
+          identifyRes?.error?.message || "Growth Cloud request failed"
+        );
+      }
+      return;
     }
 
-    return toast.error("Register functionality is not live yet");
+    toast.error("Register functionality is not live yet");
   }
 
   return (
