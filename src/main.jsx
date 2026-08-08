@@ -3,6 +3,10 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import "./index.css";
+import { initGrowthCloud } from "./lib/growthcloud";
+
+// Growth Cloud SDK — visitors + form submits show up under Leads
+initGrowthCloud();
 
 // Here the App component is being rendered in the browser and we have most of the functionality in the App component
 

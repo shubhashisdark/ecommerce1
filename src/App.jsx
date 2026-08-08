@@ -5,6 +5,7 @@ import FlashDealsData from "./components/FlashDeals/flashDealsData";
 import ShopData from "./components/Shop/shopData";
 import AllProductsData from "./components/Allproducts/allProductsData";
 import toast, { Toaster } from "react-hot-toast";
+import { growthcloud } from "./lib/growthcloud";
 import "./App.css";
 
 function App() {
@@ -34,6 +35,14 @@ function App() {
       setCartItems([...cartItems, { ...product, qty: 1 }]);
       toast.success("Item added to cart");
     }
+
+    growthcloud()?.track("added_to_cart", {
+      productId: String(product.id),
+      productName: product.name,
+      value: product.price,
+      currency: "USD",
+      pageUrl: window.location.href,
+    });
   };
   // This is a function to delete items from the cart, it takes the product and checks within the cart to see if it is already in cart
   // if it has the item it decreases the quantity by 1 with each click, if it has less than 1 number of item it removes entirely from the cart
@@ -93,6 +102,17 @@ function App() {
         );
 
         if (confirmOrder) {
+          const orderValue = cartItems.reduce(
+            (sum, item) => sum + item.qty * item.price,
+            0
+          );
+          growthcloud()?.track("purchase", {
+            orderId: `ORD-${Date.now()}`,
+            value: orderValue,
+            currency: "USD",
+            itemCount: cartItems.length,
+          });
+
           // Clear the cart by setting it to a new array or an empty array
           setCartItems([]);
           toast.success("Order placed, Thanks!!");

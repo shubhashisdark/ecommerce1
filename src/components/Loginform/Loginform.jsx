@@ -1,11 +1,23 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import { growthcloud } from "../../lib/growthcloud";
 import "./loginform.css";
 
 const Loginform = () => {
-  function handleLogin(event) {
+  async function handleLogin(event) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const email = form.email?.value?.trim();
+
+    if (email) {
+      await growthcloud()?.identify(email, {
+        source: "website",
+        lifecycleStage: "lead",
+      });
+      await growthcloud()?.track("login_attempt", { email });
+    }
+
     return toast.error("Login functionality is not live yet");
   }
 
@@ -23,14 +35,19 @@ const Loginform = () => {
                 </span>
               </p>
             </div>
-            <form onSubmit={handleLogin} className="form" action="">
+            <form
+              id="login_form"
+              onSubmit={handleLogin}
+              className="form"
+              action=""
+            >
               <label className="label">
-                Username
-                <input type="text" name="name" />
+                Email
+                <input type="email" name="email" required />
               </label>
               <label className="label">
                 Password
-                <input type="text" name="password" />
+                <input type="password" name="password" />
               </label>
               <p className="forgot-pass">
                 Forgot Password ?{" "}

@@ -1,9 +1,26 @@
 import { Link } from "react-router-dom";
 import toast from "react-hot-toast";
+import { growthcloud } from "../../lib/growthcloud";
 
 const Registrationform = () => {
-  function handleRegister(event) {
+  async function handleRegister(event) {
     event.preventDefault();
+    const form = event.currentTarget;
+    const email = form.email?.value?.trim();
+    const firstName = form.firstName?.value?.trim();
+
+    if (email) {
+      await growthcloud()?.identify(email, {
+        firstName,
+        source: "website",
+        lifecycleStage: "lead",
+      });
+      await growthcloud()?.submitForm("registration_form", {
+        email,
+        firstName,
+      });
+    }
+
     return toast.error("Register functionality is not live yet");
   }
 
@@ -20,18 +37,23 @@ const Registrationform = () => {
               </span>
             </p>
           </div>
-          <form onSubmit={handleRegister} className="form" action="">
+          <form
+            id="registration_form"
+            onSubmit={handleRegister}
+            className="form"
+            action=""
+          >
             <label className="label name">
               Name
-              <input type="text" name="name" />
+              <input type="text" name="firstName" />
             </label>
             <label className="label">
-              Username
-              <input type="text" name="name" />
+              Email
+              <input type="email" name="email" required />
             </label>
             <label className="label">
               Password
-              <input type="text" name="password" />
+              <input type="password" name="password" />
             </label>
             <p className="forgot-pass">
               By signing up you agree to our{" "}
